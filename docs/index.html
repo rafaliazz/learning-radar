@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Learning Radar</title>
+<link rel="stylesheet" href="radar.css">
+<style>
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 20px 24px; border-top: 6px solid var(--c); position: relative; }
+  .card h2 { margin: 0 30px 4px 0; font-size: 24px; }
+  .card .meta { margin: 0 0 12px; color: #8b949e; }
+  .card .notes { margin: 0; font-size: 17px; line-height: 1.6; white-space: pre-wrap; }
+  .about { margin: 0; }
+  .about summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 7px 16px; border: 1px solid #30363d; border-radius: 999px; background: #161b22; color: #58a6ff; font-size: 14px; font-weight: 500; transition: border-color .2s, background .2s; }
+  .about summary::-webkit-details-marker { display: none; }
+  .about summary::after { content: '▾'; transition: transform .2s; }
+  .about[open] summary::after { transform: rotate(180deg); }
+  .about summary:hover, .about[open] summary { border-color: #58a6ff; background: #58a6ff14; }
+  .panel { margin-top: 10px; padding: 20px 22px; border: 1px solid #30363d; border-radius: 12px; background: linear-gradient(160deg, #1a2029, #12171e); box-shadow: 0 12px 30px #0006; animation: pop .2s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(-6px); } }
+  .panel .lead { margin: 0 0 18px; color: #8b949e; font-size: 13px; line-height: 1.6; }
+  .panel .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; }
+  .panel h4 { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8b949e; }
+  .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .panel li { display: grid; grid-template-columns: 48px 1fr; align-items: center; }
+  .panel li b { color: #f0f6fc; font-size: 14px; font-weight: 600; }
+  .panel li span:last-child { grid-column: 2; color: #8b949e; font-size: 13px; line-height: 1.45; }
+  .lvl { color: #58a6ff; font-size: 10px; letter-spacing: 2px; }
+  .lvl i { font-style: normal; opacity: .22; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); margin-left: 3px; }
+  .card button { position: absolute; top: 10px; right: 10px; border: 0; background: none; font-size: 22px; cursor: pointer; color: #8b949e; }
+</style>
+<body>
+<div class="radar">
+  <h1>My Learning Radar</h1>
+  <svg viewBox="0 0 600 600" role="img" aria-label="Learning radar"></svg>
+  <div class="key">◎ double ring = New &nbsp;·&nbsp; dashed outline = Moved in/out &nbsp;·&nbsp; click a blip for details &nbsp;·&nbsp; <a href="https://rafaliazz.github.io/">← back to my site</a></div>
+</div>
+<div class="side">
+  <details class="about">
+    <summary>ⓘ How to read this radar</summary>
+    <div class="panel">
+      <p class="lead">What I'm learning, in the style of the <a href="https://www.thoughtworks.com/radar">Thoughtworks Technology Radar</a>. The closer a blip sits to the center, the more I rely on it.</p>
+      <div class="cols">
+        <section>
+          <h4>Rings</h4>
+          <ul>
+            <li><span class="lvl">●●●●</span><b>Adopt</b><span>I use it confidently; it's my default.</span></li>
+            <li><span class="lvl">●●●<i>●</i></span><b>Trial</b><span>Using it in real projects and building experience.</span></li>
+            <li><span class="lvl">●●<i>●●</i></span><b>Assess</b><span>Exploring it: reading, tutorials, small experiments.</span></li>
+            <li><span class="lvl">●<i>●●●</i></span><b>Hold</b><span>Deliberately paused, or not worth my time right now.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h4>Quadrants</h4>
+          <ul>
+            <li data-q="0"><i class="dot"></i><b>Techniques</b><span>Practices and ways of working.</span></li>
+            <li data-q="1"><i class="dot"></i><b>Tools</b><span>Software I use to get things done.</span></li>
+            <li data-q="2"><i class="dot"></i><b>Platforms</b><span>What I build and run on: infrastructure, cloud, databases.</span></li>
+            <li data-q="3"><i class="dot"></i><b>Languages &amp; Frameworks</b><span>What I write code in and with.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+  <article class="card" hidden><button type="button" aria-label="Close">×</button><h2></h2><p class="meta"></p><p class="notes"></p></article>
+  <section class="list-card"><h4>On my radar</h4><div class="legend"></div></section>
+</div>
+<script type="module">
+import { parse, normalize, render, COLORS, QUADS } from './radar.js';
+const svg = document.querySelector('svg'), legend = document.querySelector('.legend'), card = document.querySelector('.card');
+// show the scrollbar while scrolling (touch screens have no hover)
+let fadeTimer;
+legend.addEventListener('scroll', () => { legend.classList.add('scrolling'); clearTimeout(fadeTimer); fadeTimer = setTimeout(() => legend.classList.remove('scrolling'), 800); }, { passive: true });
+document.querySelectorAll('.panel [data-q]').forEach(el => el.style.setProperty('--c', COLORS[el.dataset.q]));
+const blips = parse(await (await fetch('radar.csv', { cache: 'no-cache' })).text()).map(normalize);
+
+function select(i) {
+  const b = blips[i];
+  card.hidden = !b;
+  if (b) {
+    card.style.setProperty('--c', COLORS[QUADS.indexOf(b.quadrant)] ?? '#8b949e');
+    card.querySelector('h2').textContent = b.name;
+    card.querySelector('.meta').textContent = [b.ring, b.quadrant, b.status].filter(Boolean).join(' · ');
+    card.querySelector('.notes').textContent = b.description || 'No notes yet.';
+    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  render(svg, legend, blips, b ? i : -1);
+  legend.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
+}
+card.querySelector('button').onclick = () => select(-1);
+document.addEventListener('click', e => { const el = e.target.closest('[data-i]'); if (el) select(+el.dataset.i); });
+select(-1);
+</script>
+</body>
+</html>

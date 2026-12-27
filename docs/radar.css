@@ -1,0 +1,33 @@
+[hidden] { display: none !important; }
+:root { color-scheme: dark; }
+a { color: #58a6ff; }
+body { font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 40px; align-items: start; color: #e6edf3; background: #0d1117; }
+/* right column = one screen tall; the list card takes whatever the explainer/card/form leave free */
+.side { position: sticky; top: 24px; height: calc(100dvh - 48px); display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.side > * { flex: none; }
+@media (max-width: 900px) { body { grid-template-columns: 1fr; } .radar, .side { position: static; height: auto; } .legend { max-height: 60vh; } }
+h1 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #f0f6fc; }
+.radar { position: sticky; top: 24px; }
+svg { width: 100%; max-height: calc(100vh - 110px); }
+svg text { font-size: 10px; fill: #0d1117; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+svg .ql { font-size: 15px; font-weight: 600; }
+svg .rl { font-size: 11px; fill: #8b949e; font-weight: 400; text-anchor: start; }
+svg [data-i] { cursor: pointer; }
+.key { font-size: 12px; color: #8b949e; margin-top: 8px; }
+.side > .list-card { flex: 1 1 auto; min-height: 180px; display: flex; flex-direction: column; }
+.list-card { padding: 14px 6px 14px 18px; background: #010409; border: 1px solid #30363d; border-radius: 12px; }
+.list-card h4 { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8b949e; }
+/* Scrollbar fades in on hover/scroll: the thumb is drawn in currentColor, which goes from transparent to grey */
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; padding-right: 10px; color: #0000; transition: color .4s; }
+.legend > * { color: #e6edf3; }
+.legend:hover, .legend.scrolling { color: #484f58; }
+.legend::-webkit-scrollbar { width: 6px; }
+.legend::-webkit-scrollbar-thumb { background: currentColor; border-radius: 3px; }
+@supports not selector(::-webkit-scrollbar) { /* Firefox: shows/hides without the fade */
+  .legend { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .legend:hover, .legend.scrolling { scrollbar-color: #484f58 transparent; }
+}
+.legend li::marker { color: var(--c); font-weight: 600; }
+.legend ol { margin: 0; padding-left: 28px; }
+.legend li { cursor: pointer; }
+.legend li:hover, .legend li.sel { font-weight: 600; }

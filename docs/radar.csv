@@ -1,0 +1,8 @@
+name,ring,quadrant,isNew,status,description
+Cillium,Assess,Platforms,TRUE,New,"Kubernetes networking stuff. 
+- Directly communicates with Linux Kernel through ePBS
+  - So it's faster 
+  - Authenticates better 
+  - Better observability 
+  - Advanced load balancing 
+"
