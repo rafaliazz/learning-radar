@@ -9,6 +9,10 @@
   .card h2 { margin: 0 30px 4px 0; font-size: 24px; }
   .card .meta { margin: 0 0 12px; color: #8b949e; }
   .card .notes { margin: 0; font-size: 17px; line-height: 1.6; white-space: pre-wrap; }
+  .top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .top h1 { margin: 0; }
+  .home { padding: 7px 16px; border: 1px solid #30363d; border-radius: 999px; background: #161b22; color: #c9d1d9; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .2s, color .2s; }
+  .home:hover { border-color: #58a6ff; color: #58a6ff; }
   .about { margin: 0; }
   .about summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 7px 16px; border: 1px solid #30363d; border-radius: 999px; background: #161b22; color: #58a6ff; font-size: 14px; font-weight: 500; transition: border-color .2s, background .2s; }
   .about summary::-webkit-details-marker { display: none; }
@@ -31,9 +35,9 @@
 </style>
 <body>
 <div class="radar">
-  <h1>My Learning Radar</h1>
+  <div class="top"><a class="home" href="https://rafaliazz.github.io/">← Home</a><h1>My Learning Radar</h1></div>
   <svg viewBox="0 0 600 600" role="img" aria-label="Learning radar"></svg>
-  <div class="key">◎ double ring = New &nbsp;·&nbsp; dashed outline = Moved in/out &nbsp;·&nbsp; click a blip for details &nbsp;·&nbsp; <a href="https://rafaliazz.github.io/">← back to my site</a></div>
+  <div class="key">◎ double ring = New &nbsp;·&nbsp; dashed outline = Moved in/out &nbsp;·&nbsp; click a blip for details</div>
 </div>
 <div class="side">
   <details class="about">
