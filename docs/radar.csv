@@ -6,3 +6,155 @@ Cilium,Assess,Platforms,TRUE,New,"Kubernetes networking stuff.
   - Better observability 
   - Advanced load balancing 
 "
+Python,Adopt,Languages & Frameworks,FALSE,No Change,"General-purpose language, the default for ML.
+- Huge ecosystem for data and AI
+- Easy to read and quick to write
+- Glue between everything"
+PyTorch,Adopt,Languages & Frameworks,FALSE,No Change,"Deep learning framework.
+- Models are plain Python, eager by default
+- Autograd handles the gradients
+- Most research code ships in it"
+Hugging Face Transformers,Adopt,Languages & Frameworks,FALSE,No Change,"Library of pretrained models.
+- Thousands of models behind one API
+- Load, fine-tune and run in a few lines
+- Covers NLP, vision and audio"
+FastAPI,Adopt,Languages & Frameworks,FALSE,No Change,"Python web framework for APIs.
+- Type hints become validation
+- Async out of the box
+- Auto-generated OpenAPI docs"
+Django,Adopt,Languages & Frameworks,FALSE,No Change,"Batteries-included Python web framework.
+- ORM, migrations, auth and admin built in
+- Great for data-heavy internal apps
+- Mature and well documented"
+Pydantic,Adopt,Languages & Frameworks,FALSE,No Change,"Data validation with Python type hints.
+- Parses and validates data at the edges
+- Clear errors when data is wrong
+- Powers FastAPI's models"
+PaddleOCR,Adopt,Languages & Frameworks,FALSE,No Change,"Open-source OCR toolkit.
+- Text detection, recognition and layout analysis
+- Strong on multilingual text, Chinese included
+- Models can be fine-tuned on your own data"
+React,Trial,Languages & Frameworks,FALSE,No Change,"UI library for web front ends.
+- Built from reusable components
+- UI updates when the data changes
+- Huge ecosystem"
+LightGBM,Trial,Languages & Frameworks,FALSE,No Change,"Gradient boosting library.
+- Fast to train, even on big tabular data
+- Often beats deep learning on tabular problems
+- Handles categorical features natively"
+GLiNER,Trial,Languages & Frameworks,FALSE,No Change,"Generalist named entity recognition model.
+- Extracts any entity type you name at inference time
+- No retraining for new labels
+- Small enough to run on CPU"
+ONNX Runtime,Trial,Languages & Frameworks,FALSE,No Change,"Cross-platform inference engine.
+- Runs models exported from PyTorch, TensorFlow and more
+- Fast on CPU and GPU
+- No training framework needed at deploy time"
+TensorFlow,Hold,Languages & Frameworks,FALSE,No Change,"Google's deep learning framework.
+- Strong deployment story (TF Serving, TFLite)
+- Keras makes simple models easy
+- Research has mostly moved to PyTorch"
+Java,Hold,Languages & Frameworks,FALSE,No Change,"Statically typed language on the JVM.
+- Runs anywhere the JVM does
+- Big in enterprise backends
+- Verbose, but very stable"
+C# / .NET,Hold,Languages & Frameworks,FALSE,No Change,"Microsoft's language and runtime.
+- Strongly typed with great tooling
+- Cross-platform since .NET Core
+- Common in enterprise and game dev (Unity)"
+Git,Adopt,Tools,FALSE,No Change,"Version control.
+- Branch, merge and rewind history
+- Works offline
+- The base of every collaboration workflow"
+Docker / Podman,Adopt,Tools,FALSE,No Change,"Containers.
+- Package an app with everything it needs
+- Behaves the same on every machine
+- Podman does it without a root daemon"
+Pytest,Adopt,Tools,FALSE,No Change,"Python testing framework.
+- Plain assert statements
+- Fixtures for setup and teardown
+- Huge plugin ecosystem"
+GitLab CI/CD,Adopt,Tools,FALSE,No Change,"Pipelines built into GitLab.
+- Defined in one YAML file in the repo
+- Tests, builds and deploys on every push
+- Tied into merge requests and registries"
+Helm,Trial,Tools,FALSE,No Change,"Package manager for Kubernetes.
+- Templates for Kubernetes manifests
+- Versioned releases you can roll back
+- Charts can be shared through OCI registries"
+Hypothesis,Trial,Tools,FALSE,No Change,"Property-based testing for Python.
+- Generates test inputs for you
+- Shrinks failures down to the smallest example
+- Finds edge cases you wouldn't think of"
+GitHub Actions,Trial,Tools,FALSE,No Change,"CI/CD built into GitHub.
+- Workflows as YAML in the repo
+- Linux, Windows and macOS runners
+- Marketplace of reusable actions"
+MLflow,Trial,Tools,FALSE,No Change,"Open-source MLOps platform.
+- Tracks experiments, parameters and metrics
+- Model registry with versions
+- Works with any framework"
+Claude Code,Trial,Tools,FALSE,No Change,"Anthropic's AI coding agent in the terminal.
+- Reads and edits your codebase
+- Runs commands and tests
+- Extensible with MCP servers and skills"
+OpenSpec,Trial,Tools,FALSE,No Change,"Spec-driven development for AI coding assistants.
+- Write the change proposal before the code
+- Keeps you and the AI agreed on what to build
+- Specs live in the repo"
+PostgreSQL,Adopt,Platforms,FALSE,No Change,"Open-source relational database.
+- Reliable, standards-compliant SQL
+- JSON, full-text search and extensions like pgvector
+- The safe default for most apps"
+Redis,Adopt,Platforms,FALSE,No Change,"In-memory data store.
+- Very fast reads and writes
+- Caching, queues and pub/sub
+- Rich data structures"
+Linux,Adopt,Platforms,FALSE,No Change,"Open-source operating system.
+- Runs most servers and the cloud
+- Scriptable and transparent
+- Where containers come from"
+Ray Serve,Adopt,Platforms,FALSE,No Change,"Model serving library built on Ray.
+- Serves many models from one cluster
+- Scales replicas up and down
+- Chain models into pipelines in Python"
+Temporal,Adopt,Platforms,FALSE,No Change,"Durable workflow engine.
+- Workflows survive crashes and restarts
+- Retries and timeouts built in
+- Long-running processes written as normal code"
+Kubernetes,Trial,Platforms,FALSE,No Change,"Container orchestration.
+- Schedules and scales containers across machines
+- Restarts things that fail
+- Declarative config"
+Hugging Face Hub,Trial,Platforms,FALSE,No Change,"Hosting for models and datasets.
+- Git-based versioning
+- Model cards, and downloads in one line
+- The default place to share open models"
+Model fine-tuning,Adopt,Techniques,FALSE,No Change,"Adapting a pretrained model to your own data.
+- Far less data and compute than training from scratch
+- Full fine-tuning or parameter-efficient (LoRA etc.)
+- Watch out for overfitting and forgetting"
+Document AI pipelines,Adopt,Techniques,FALSE,No Change,"Turning documents into structured data.
+- OCR for the text
+- Layout detection for blocks, tables and images
+- Reading order and grouping to rebuild the content"
+Testing pyramid,Adopt,Techniques,FALSE,No Change,"Lots of unit tests, fewer integration tests, a few end-to-end ones.
+- Fast feedback from the bottom
+- Confidence from the top
+- Keeps the suite cheap to run"
+Object detection,Trial,Techniques,FALSE,No Change,"Finding and boxing objects in images.
+- One-stage detectors like YOLO for speed
+- Transformer detectors like RT-DETR and RF-DETR
+- Measured with mAP"
+MCP servers,Trial,Techniques,FALSE,No Change,"Model Context Protocol: a standard way to give AI agents tools.
+- Expose tools, resources and prompts
+- One server works with any MCP client
+- Like USB-C for AI integrations"
+GraphRAG,Assess,Techniques,FALSE,No Change,"RAG over a knowledge graph instead of plain text chunks.
+- Extracts entities and relations from documents
+- Retrieves connected context, not just similar text
+- Better for questions that span many documents"
+Entity linking,Trial,Techniques,FALSE,No Change,"Matching mentions in text to real-world entities.
+- Tells Apple the company from apple the fruit
+- Links each mention to a knowledge base ID
+- Core step for building knowledge graphs"
