@@ -158,3 +158,11 @@ Entity linking,Trial,Techniques,FALSE,No Change,"Matching mentions in text to re
 - Tells Apple the company from apple the fruit
 - Links each mention to a knowledge base ID
 - Core step for building knowledge graphs"
+timm,Hold,Languages & Frameworks,TRUE,New,"PyTorch Image Models: a library of pretrained vision models.
+- Hundreds of backbones (ResNet, ViT, ConvNeXt, EfficientNet) behind one API
+- Pretrained weights straight from the Hugging Face Hub
+- Training scripts and augmentations included"
+DuckDB,Hold,Platforms,TRUE,New,"In-process analytical SQL database.
+- Like SQLite, but built for analytics
+- Queries CSV, Parquet and JSON files directly
+- Fast columnar engine, no server to run"
